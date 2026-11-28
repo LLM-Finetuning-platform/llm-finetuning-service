@@ -1,3 +1,4 @@
+from ray.actor import ActorClass
 from transformers import (
     TrainerCallback,
     TrainerControl,
@@ -7,8 +8,9 @@ from transformers import (
 
 
 class TemporalSignalCallback(TrainerCallback):
-    def __init__(self):
-        pass
+    def __init__(self, reporter: ActorClass, epochs: int):
+        self.reporter = reporter
+        self.epochs = epochs
 
     def on_log(
         self,
@@ -17,4 +19,4 @@ class TemporalSignalCallback(TrainerCallback):
         control: TrainerControl,
         **kwargs,
     ):
-        pass
+        self.reporter.signal.remote()

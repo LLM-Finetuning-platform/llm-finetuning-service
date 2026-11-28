@@ -5,3 +5,6 @@ import ray
 class TemporalReporterActor:
     def __init__(self) -> None:
         pass
+
+    def signal(self):
+        pass
