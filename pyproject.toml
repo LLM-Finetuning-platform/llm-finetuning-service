@@ -12,6 +12,7 @@ dependencies = [
     "ray[data,train,tune]>=2.59.0",
     "ruff>=0.17.1",
     "s3fs>=2026.9.0",
+    "temporalio>=1.37.0",
     "transformers>=5.21.0",
     "trl>=0.10.1",
 ]
